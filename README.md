@@ -63,10 +63,15 @@ NEXT_PUBLIC_SUPABASE_URL="https://your-ref.supabase.co"
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="your-anon-key"
 ```
 
-### 3. Sync Database Schema
+### 3. Sync Database Schema & Enable Supabase RLS
 ```bash
-npx prisma db push
+npm run db:push
 ```
+If your schema is already pushed and you only need to apply Row Level Security (to resolve Supabase `rls_disabled_in_public` and `sensitive_columns_exposed` linter errors):
+```bash
+npm run db:rls
+```
+Alternatively, run the contents of `prisma/enable-rls.sql` directly in the Supabase Dashboard **SQL Editor**.
 
 ### 4. Run Development Server
 ```bash
@@ -83,7 +88,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 2. Under **Project Settings -> Database**:
    - Copy **Transaction Pooler** (Port `6543`) into `DATABASE_URL` (append `?pgbouncer=true`).
    - Copy **Session Pooler / Direct** (Port `5432`) into `DIRECT_URL`.
-3. Run `npx prisma db push` to push schema tables.
+3. Run `npm run db:push` to push schema tables and enable Row Level Security on all `public` tables (or run `prisma/enable-rls.sql` in the Supabase SQL Editor).
 
 ### 2. Cloudinary (Product Photos)
 1. Sign up for a free account at [cloudinary.com](https://cloudinary.com).
@@ -120,5 +125,7 @@ npm run dev          # Start local development server
 npm run build        # Build production Next.js application
 npx tsc --noEmit     # Check TypeScript types
 npx prisma db push   # Push Prisma schema updates to PostgreSQL
+npm run db:push      # Push Prisma schema updates and apply Supabase RLS
+npm run db:rls       # Apply Supabase Row Level Security hardening only
 npx prisma studio    # Open browser GUI for database records
 ```
